@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Dashboard | Nexus Placement</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body { background-color: #f1f5f9; }
+        .top-navbar { background: #0f172a; padding: 15px 0; }
+        .data-card { border: none; border-radius: 20px; background: white; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .data-card:hover { transform: translateY(-3px); }
+        .table-rounded { border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; }
+        .table-rounded th { background-color: #f8fafc; color: #475569; font-weight: 700; padding: 1.25rem 1rem; border-bottom: 2px solid #e2e8f0; }
+        .table-rounded td { padding: 1.25rem 1rem; vertical-align: middle; border-bottom: 1px solid #f1f5f9; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark top-navbar mb-5 shadow-sm">
+        <div class="container px-4">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-buildings-fill text-primary me-2"></i><span id="companyNameDisplay">Tech Innovators HR</span>
+            </a>
+            <div class="d-flex align-items-center">
+                <a href="index.html" class="btn btn-outline-light btn-sm rounded-pill px-4 fw-semibold">Sign Out Workspace</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container px-4">
+        <!-- Stats Row -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="data-card p-4 h-100 border-top border-primary border-4">
+                    <p class="text-muted fw-semibold mb-2 text-uppercase" style="letter-spacing: 1px; font-size: 0.8rem;">Active Job Postings</p>
+                    <h2 class="fw-bolder text-dark mb-0 display-5">12 <span class="badge bg-success bg-opacity-10 text-success fs-6 align-middle ms-2 px-3 py-2 rounded-pill"><i class="bi bi-arrow-up text-success"></i> 2 week</span></h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="data-card p-4 h-100 border-top border-info border-4">
+                    <p class="text-muted fw-semibold mb-2 text-uppercase" style="letter-spacing: 1px; font-size: 0.8rem;">Total Applicants</p>
+                    <h2 class="fw-bolder text-dark mb-0 display-5">1,482 <span class="badge bg-info bg-opacity-10 text-info fs-6 align-middle ms-2 px-3 py-2 rounded-pill"><i class="bi bi-people-fill text-info"></i> Active</span></h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="data-card p-4 h-100 d-flex align-items-center justify-content-center bg-primary bg-opacity-10 border border-primary-subtle" style="cursor: pointer;" id="publishRoleBtn">
+                    <h4 class="text-primary fw-bold mb-0"><i class="bi bi-plus-circle-fill me-2"></i> Publish Role</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Applicants Table -->
+        <div class="data-card p-0 mb-5">
+            <div class="p-4 border-bottom">
+                <h5 class="fw-bold text-dark mb-0">Applicant Pipeline tracker</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover table-rounded mb-0">
+                    <thead>
+                        <tr>
+                            <th>Candidate Profile</th>
+                            <th>Applied Role</th>
+                            <th>Algorithm Match</th>
+                            <th>Current Status</th>
+                            <th class="text-end pe-4">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicantsTableBody">
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading applicants...</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Active Job Listings Table -->
+        <div class="data-card p-0 mb-5">
+            <div class="p-4 border-bottom d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold text-dark mb-0">Active Job Listings</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover table-rounded mb-0">
+                    <thead>
+                        <tr>
+                            <th>Role Title</th>
+                            <th>Location</th>
+                            <th>Salary</th>
+                            <th>Status</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jobsTableBody">
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading jobs...</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- Publish Role Modal -->
+    <div class="modal fade" id="publishRoleModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold text-dark"><i class="bi bi-briefcase-fill text-primary me-2"></i>Publish New Role</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="publishRoleForm">
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label class="form-label fw-bold text-muted small text-uppercase">Role Title</label>
+                                <input type="text" class="form-control" id="roleTitle" placeholder="e.g. Senior Software Engineer" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-bold text-muted small text-uppercase">Location</label>
+                                <input type="text" class="form-control" id="roleLocation" placeholder="e.g. Remote, Delhi" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label class="form-label fw-bold text-muted small text-uppercase">Salary</label>
+                                <input type="text" class="form-control" id="roleSalary" placeholder="e.g. 15 LPA" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-bold text-muted small text-uppercase">Eligible Courses</label>
+                                <input type="text" class="form-control" id="roleCourses" placeholder="e.g. B.Tech (CS), MCA" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Eligibility Criteria</label>
+                            <textarea class="form-control" id="roleEligibility" rows="2" placeholder="e.g. 60% throughout academia, no active backlogs." required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Job Description</label>
+                            <textarea class="form-control" id="roleDescription" rows="3" placeholder="Describe the responsibilities natively..." required></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Selection Process</label>
+                            <textarea class="form-control" id="roleSelection" rows="2" placeholder="e.g. Online Test -> Technical Interview -> HR Round" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" id="publishSubmitBtn">Publish to Board</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Role Modal -->
+    <div class="modal fade" id="editRoleModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold text-dark"><i class="bi bi-pencil-square text-primary me-2"></i>Edit Role</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="editRoleForm">
+                        <input type="hidden" id="editRoleId">
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label class="form-label fw-bold text-muted small text-uppercase">Role Title</label>
+                                <input type="text" class="form-control" id="editRoleTitle" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-bold text-muted small text-uppercase">Location</label>
+                                <input type="text" class="form-control" id="editRoleLocation" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label class="form-label fw-bold text-muted small text-uppercase">Salary</label>
+                                <input type="text" class="form-control" id="editRoleSalary" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-bold text-muted small text-uppercase">Eligible Courses</label>
+                                <input type="text" class="form-control" id="editRoleCourses" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Eligibility Criteria</label>
+                            <textarea class="form-control" id="editRoleEligibility" rows="2" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Job Description</label>
+                            <textarea class="form-control" id="editRoleDescription" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Selection Process</label>
+                            <textarea class="form-control" id="editRoleSelection" rows="2" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" id="editSubmitBtn">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            const user = JSON.parse(sessionStorage.getItem('currentUser'));
+            if (user) {
+                $('#companyNameDisplay').text(user.name + ' HR');
+            }
+
+            // Fetch applicants dynamically from backend API
+            const companyQuery = user ? `?company=${encodeURIComponent(user.name)}` : '';
+            
+            // Function to load applicants
+            function loadApplicants() {
+                fetch(`http://localhost:3000/api/applicants${companyQuery}`)
+                .then(response => response.json())
+                .then(res => {
+                    const tbody = $('#applicantsTableBody');
+                    if(res.success && res.data.length > 0) {
+                        let html = '';
+                        res.data.forEach(app => {
+                            let matchBadge = '';
+                            if (app.match >= 90) matchBadge = `<span class="badge bg-success text-white px-3 py-2 rounded-pill shadow-sm"><i class="bi bi-stars"></i> ${app.match}% Match</span>`;
+                            else if (app.match >= 80) matchBadge = `<span class="badge bg-success bg-opacity-75 text-white px-3 py-2 rounded-pill shadow-sm"><i class="bi bi-stars"></i> ${app.match}% Match</span>`;
+                            else matchBadge = `<span class="badge bg-secondary bg-opacity-25 text-dark px-3 py-2 rounded-pill shadow-sm">${app.match}% Match</span>`;
+
+                            html += `
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-secondary bg-opacity-10 text-dark fw-bold rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">${app.initials}</div>
+                                        <div>
+                                            <div class="fw-bold text-dark">${app.name}</div>
+                                            <div class="small text-muted fw-medium">${app.email}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="fw-semibold text-dark">${app.role}</td>
+                                <td>${matchBadge}</td>
+                                <td><span class="badge bg-${app.statusClass} bg-opacity-10 text-${app.statusClass} border border-${app.statusClass} px-3 py-2 rounded-pill fw-bold">${app.status}</span></td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-outline-dark btn-sm rounded-pill font-monospace px-4 fw-bold">Review</button>
+                                </td>
+                            </tr>
+                            `;
+                        });
+                        tbody.html(html);
+                        
+                        // Update active applicants count dynamically
+                        $('.display-5:first').html(`${res.activeJobsCount !== undefined ? res.activeJobsCount : 0} <span class="badge bg-success bg-opacity-10 text-success fs-6 align-middle ms-2 px-3 py-2 rounded-pill"><i class="bi bi-arrow-up text-success"></i> Active</span>`);
+                        $('.display-5:last').html(`${res.count} <span class="badge bg-info bg-opacity-10 text-info fs-6 align-middle ms-2 px-3 py-2 rounded-pill"><i class="bi bi-people-fill text-info"></i> Pipeline</span>`);
+                    } else {
+                        $('.display-5:first').html(`${res.activeJobsCount !== undefined ? res.activeJobsCount : 0} <span class="badge bg-success bg-opacity-10 text-success fs-6 align-middle ms-2 px-3 py-2 rounded-pill"><i class="bi bi-arrow-up text-success"></i> Active</span>`);
+                        $('.display-5:last').html(`0 <span class="badge bg-info bg-opacity-10 text-info fs-6 align-middle ms-2 px-3 py-2 rounded-pill"><i class="bi bi-people-fill text-info"></i> Pipeline</span>`);
+                        tbody.html('<tr><td colspan="5" class="text-center py-5 text-muted fw-bold">No applicants found at this time.</td></tr>');
+                    }
+                })
+                .catch(err => {
+                    console.error('Failed to load applicants:', err);
+                    $('#applicantsTableBody').html('<tr><td colspan="5" class="text-center py-5 text-danger fw-bold">Error loading applicants. Backend might be offline!</td></tr>');
+                });
+            }
+            
+            // Function to load jobs
+            function loadJobs() {
+                fetch(`http://localhost:3000/api/jobs${companyQuery}`)
+                .then(response => response.json())
+                .then(res => {
+                    const tbody = $('#jobsTableBody');
+                    if(res.success && res.data && res.data.length > 0) {
+                        let html = '';
+                        window.companyJobsData = {};
+                        // Filter jobs by company on the frontend just to be sure, although the api might return all if we don't modify it. 
+                        // Wait, GET /api/jobs doesn't currently filter by company. We should filter here.
+                        const companyJobs = res.data.filter(job => user && job.company === user.name);
+                        
+                        if (companyJobs.length > 0) {
+                            companyJobs.forEach(job => {
+                                window.companyJobsData[job.id] = job;
+                                html += `
+                                <tr>
+                                    <td class="fw-bold text-dark">${job.title}</td>
+                                    <td class="text-muted fw-medium">${job.location}</td>
+                                    <td class="fw-semibold text-dark">${job.salary}</td>
+                                    <td><span class="badge bg-${job.statusColor} bg-opacity-10 text-${job.statusColor} border border-${job.statusColor}-subtle px-3 py-2 rounded-pill fw-bold">${job.status}</span></td>
+                                    <td class="text-end pe-4">
+                                        <button class="btn btn-outline-primary btn-sm rounded-pill font-monospace px-3 fw-bold me-2 edit-job-btn" data-job-id="${job.id}">Edit</button>
+                                        <button class="btn btn-outline-danger btn-sm rounded-pill font-monospace px-3 fw-bold delete-job-btn" data-job-id="${job.id}">Delete</button>
+                                    </td>
+                                </tr>
+                                `;
+                            });
+                            tbody.html(html);
+                            
+                            // Edit Job logic
+                            $('.edit-job-btn').on('click', function() {
+                                const jobId = $(this).data('job-id');
+                                const job = window.companyJobsData[jobId];
+                                if (job) {
+                                    $('#editRoleId').val(job.id);
+                                    $('#editRoleTitle').val(job.title);
+                                    $('#editRoleLocation').val(job.location);
+                                    $('#editRoleSalary').val(job.salary);
+                                    $('#editRoleCourses').val(job.courses || '');
+                                    $('#editRoleEligibility').val(job.eligibility || '');
+                                    $('#editRoleDescription').val(job.description || '');
+                                    $('#editRoleSelection').val(job.selection_process || '');
+                                    
+                                    const modal = new bootstrap.Modal(document.getElementById('editRoleModal'));
+                                    modal.show();
+                                }
+                            });
+                            
+                            // Delete Job logic
+                            $('.delete-job-btn').on('click', function() {
+                                const jobId = $(this).data('job-id');
+                                if (confirm('Are you sure you want to delete this job posting? This will also remove all associated applications.')) {
+                                    const btn = $(this);
+                                    btn.html('<span class="spinner-border spinner-border-sm"></span>').prop('disabled', true);
+                                    
+                                    fetch(`http://localhost:3000/api/jobs/${jobId}`, { method: 'DELETE' })
+                                    .then(r => r.json())
+                                    .then(data => {
+                                        if (data.success) {
+                                            loadJobs();
+                                            loadApplicants(); // Refresh applicants as they might have been deleted
+                                        } else {
+                                            alert(data.message || 'Failed to delete job.');
+                                            btn.html('Delete').prop('disabled', false);
+                                        }
+                                    })
+                                    .catch(err => {
+                                        console.error(err);
+                                        alert('Error deleting job.');
+                                        btn.html('Delete').prop('disabled', false);
+                                    });
+                                }
+                            });
+                        } else {
+                            tbody.html('<tr><td colspan="5" class="text-center py-5 text-muted fw-bold">No active job listings found.</td></tr>');
+                        }
+                    } else {
+                        tbody.html('<tr><td colspan="5" class="text-center py-5 text-muted fw-bold">No active job listings found.</td></tr>');
+                    }
+                })
+                .catch(err => {
+                    console.error('Failed to load jobs:', err);
+                    $('#jobsTableBody').html('<tr><td colspan="5" class="text-center py-5 text-danger fw-bold">Error loading jobs.</td></tr>');
+                });
+            }
+
+            // Initial load
+            loadApplicants();
+            loadJobs();
+
+            // Handle Modal triggering
+            $('#publishRoleBtn').on('click', function() {
+                const modal = new bootstrap.Modal(document.getElementById('publishRoleModal'));
+                modal.show();
+            });
+
+            // Handle publishing
+            $('#publishRoleForm').on('submit', function(e) {
+                e.preventDefault();
+                const btn = $('#publishSubmitBtn');
+                btn.html('<span class="spinner-border spinner-border-sm"></span> Publishing...').prop('disabled', true);
+
+                const title = $('#roleTitle').val().trim();
+                const location = $('#roleLocation').val().trim();
+                const salary = $('#roleSalary').val().trim();
+                const courses = $('#roleCourses').val().trim();
+                const eligibility = $('#roleEligibility').val().trim();
+                const description = $('#roleDescription').val().trim();
+                const selection_process = $('#roleSelection').val().trim();
+                // The company name is retrieved securely from the session payload
+                const companyName = user ? user.name : 'Unknown Corp';
+
+                fetch('http://localhost:3000/api/jobs', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        title: title,
+                        company: companyName,
+                        location: location,
+                        salary: salary,
+                        description: description,
+                        eligibility: eligibility,
+                        courses: courses,
+                        selection_process: selection_process,
+                        icon: 'building',
+                        iconColor: 'primary'
+                    })
+                })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Role published successfully!');
+                        window.location.reload(); // Refresh to update active job count
+                    } else {
+                        alert(data.message || 'Failed to publish role');
+                        btn.html('Publish to Board').prop('disabled', false);
+                    }
+                })
+                .catch(err => {
+                    console.error('Publish error:', err);
+                    alert('Error publishing role. Check console.');
+                    btn.html('Publish to Board').prop('disabled', false);
+                });
+            });
+            
+            // Handle editing
+            $('#editRoleForm').on('submit', function(e) {
+                e.preventDefault();
+                const btn = $('#editSubmitBtn');
+                btn.html('<span class="spinner-border spinner-border-sm"></span> Saving...').prop('disabled', true);
+
+                const jobId = $('#editRoleId').val();
+                
+                fetch(`http://localhost:3000/api/jobs/${jobId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        title: $('#editRoleTitle').val().trim(),
+                        location: $('#editRoleLocation').val().trim(),
+                        salary: $('#editRoleSalary').val().trim(),
+                        description: $('#editRoleDescription').val().trim(),
+                        eligibility: $('#editRoleEligibility').val().trim(),
+                        courses: $('#editRoleCourses').val().trim(),
+                        selection_process: $('#editRoleSelection').val().trim()
+                    })
+                })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Role updated successfully!');
+                        bootstrap.Modal.getInstance(document.getElementById('editRoleModal')).hide();
+                        loadJobs(); // Refresh jobs table
+                        btn.html('Save Changes').prop('disabled', false);
+                    } else {
+                        alert(data.message || 'Failed to update role');
+                        btn.html('Save Changes').prop('disabled', false);
+                    }
+                })
+                .catch(err => {
+                    console.error('Update error:', err);
+                    alert('Error updating role. Check console.');
+                    btn.html('Save Changes').prop('disabled', false);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

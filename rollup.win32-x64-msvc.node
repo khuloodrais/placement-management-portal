@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Portal | Nexus University</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-mortarboard-fill text-primary me-2"></i>Nexus Placement
+            </a>
+            <button class="navbar-toggler border-0 bg-primary bg-opacity-10" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#" data-bs-toggle="modal"
+                            data-bs-target="#guidelinesModal" id="viewGuidelinesBtn">Guidelines</a></li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a href="#login-section" class="btn btn-primary rounded-pill px-4 shadow-sm fw-semibold">Portal
+                            Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section d-flex align-items-center">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+        <div class="container position-relative z-1">
+            <div class="row align-items-center min-vh-100 pt-5">
+                <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0">
+                    <span
+                        class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 mb-4 border border-primary-subtle fw-semibold shadow-sm">
+                        🚀 Placement Season 2026 is Live
+                    </span>
+                    <h1 class="display-3 fw-bolder mb-4 text-dark hero-title">
+                        Launch Your <span class="text-gradient">Career</span> with Global Tech Giants.
+                    </h1>
+                    <p class="lead text-secondary mb-5 pe-lg-5 fw-normal">
+                        The ultimate bridge between talented students and industry-leading corporations. Streamline your
+                        hiring pipeline securely and beautifully.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+                        <a href="#login-section" class="btn btn-primary btn-lg rounded-pill px-5 shadow-lg fw-bold">Get
+                            Started</a>
+                        <button class="btn btn-outline-dark btn-lg rounded-pill px-5 fw-semibold" data-bs-toggle="modal"
+                            data-bs-target="#guidelinesModal" id="viewGuidelinesBtn2">Read Guidelines</button>
+                    </div>
+                </div>
+
+                <!-- Login Section (Glassmorphism) -->
+                <div class="col-lg-5 offset-lg-1" id="login-section">
+                    <div class="glass-card login-container p-5">
+                        <h4 class="fw-bold mb-4 text-center">Access Portal</h4>
+
+                        <!-- Custom Tabs -->
+                        <ul class="nav nav-pills custom-pills mb-4 nav-justified" id="pills-tab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active rounded-pill py-2" id="pills-student-tab"
+                                    data-bs-toggle="pill" data-bs-target="#pills-student" type="button" role="tab"><i
+                                        class="bi bi-person me-2"></i>Student</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link rounded-pill py-2" id="pills-company-tab" data-bs-toggle="pill"
+                                    data-bs-target="#pills-company" type="button" role="tab"><i
+                                        class="bi bi-building me-2"></i>Company</button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content" id="pills-tabContent">
+                            <!-- Student Form -->
+                            <div class="tab-pane fade show active" id="pills-student" role="tabpanel">
+                                <!-- Login View -->
+                                <div id="studentLoginContainer">
+                                    <form id="studentLoginForm" class="needs-validation" novalidate>
+                                        <div class="form-floating mb-3">
+                                            <input type="email" class="form-control fw-medium" id="studentEmail" placeholder="name@geu.ac.in" required>
+                                            <label for="studentEmail" class="text-muted"><i class="bi bi-envelope me-2"></i>University Email (@geu.ac.in)</label>
+                                            <div class="invalid-feedback fw-medium">Please enter a valid institutional email.</div>
+                                        </div>
+                                        <div class="form-floating mb-4 position-relative">
+                                            <input type="password" class="form-control fw-medium" id="studentPassword" placeholder="Password" required minlength="6">
+                                            <label for="studentPassword" class="text-muted"><i class="bi bi-lock me-2"></i>Password</label>
+                                            <div class="invalid-feedback fw-medium">Password must be at least 6 characters.</div>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100 btn-lg rounded-pill shadow-sm fw-bold">Login to Dashboard</button>
+                                    </form>
+                                    <div class="text-center mt-3">
+                                        <a href="#" id="showStudentSignup" class="text-decoration-none text-muted small fw-bold">New candidate? <span class="text-primary">Sign up here</span></a>
+                                    </div>
+                                </div>
+                                
+                                <!-- Signup View (Hidden by default) -->
+                                <div id="studentSignupContainer" style="display: none;">
+                                    <form id="studentSignupForm" class="needs-validation" novalidate>
+                                        <div class="form-floating mb-3">
+                                            <input type="text" class="form-control fw-medium" id="signupStudentName" placeholder="Full Name" required>
+                                            <label for="signupStudentName" class="text-muted"><i class="bi bi-person me-2"></i>Full Name</label>
+                                        </div>
+                                        <div class="form-floating mb-3">
+                                            <input type="text" class="form-control fw-medium" id="signupStudentID" placeholder="Student ID" required>
+                                            <label for="signupStudentID" class="text-muted"><i class="bi bi-card-text me-2"></i>Student ID</label>
+                                        </div>
+                                        <div class="form-floating mb-3">
+                                            <input type="email" class="form-control fw-medium" id="signupStudentEmail" placeholder="name@geu.ac.in" required>
+                                            <label for="signupStudentEmail" class="text-muted"><i class="bi bi-envelope me-2"></i>University Email</label>
+                                            <div class="invalid-feedback fw-medium">Must end in @geu.ac.in</div>
+                                        </div>
+                                        <div class="form-floating mb-4 position-relative">
+                                            <input type="password" class="form-control fw-medium" id="signupStudentPassword" placeholder="Password" required minlength="6">
+                                            <label for="signupStudentPassword" class="text-muted"><i class="bi bi-lock me-2"></i>Password</label>
+                                            <div class="invalid-feedback fw-medium">Password must be at least 6 characters</div>
+                                        </div>
+                                        <button type="submit" class="btn btn-success w-100 btn-lg rounded-pill shadow-sm fw-bold">Create Account</button>
+                                    </form>
+                                    <div class="text-center mt-3">
+                                        <a href="#" id="showStudentLogin" class="text-decoration-none text-muted small fw-bold">Already registered? <span class="text-primary">Log in</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Company Form -->
+                            <div class="tab-pane fade" id="pills-company" role="tabpanel">
+                                <div id="companyLoginContainer">
+                                    <form id="companyLoginForm" class="needs-validation" novalidate>
+                                        <div class="form-floating mb-3">
+                                            <input type="email" class="form-control fw-medium" id="companyEmail"
+                                                placeholder="hr@company.com" required>
+                                            <label for="companyEmail" class="text-muted"><i
+                                                    class="bi bi-briefcase me-2"></i>Corporate Email</label>
+                                        </div>
+                                        <div class="form-floating mb-4">
+                                            <input type="password" class="form-control fw-medium" id="companyPassword"
+                                                placeholder="Password" required>
+                                            <label for="companyPassword" class="text-muted"><i
+                                                    class="bi bi-lock me-2"></i>Secure Password</label>
+                                        </div>
+                                        <button type="submit"
+                                            class="btn btn-dark w-100 btn-lg rounded-pill shadow-sm fw-bold">Access
+                                            Workspace</button>
+                                    </form>
+                                    <div class="text-center mt-3">
+                                        <a href="#" id="showCompanySignup" class="text-decoration-none text-muted small fw-bold">Unregistered company? <span class="text-primary">Create workspace</span></a>
+                                    </div>
+                                </div>
+
+                                <!-- Company Signup View (Hidden by default) -->
+                                <div id="companySignupContainer" style="display: none;">
+                                    <form id="companySignupForm" class="needs-validation" novalidate>
+                                        <div class="form-floating mb-3">
+                                            <input type="text" class="form-control fw-medium" id="signupCompanyName" placeholder="Company Name" required>
+                                            <label for="signupCompanyName" class="text-muted"><i class="bi bi-building me-2"></i>Company Name</label>
+                                        </div>
+                                        <div class="form-floating mb-3">
+                                            <input type="email" class="form-control fw-medium" id="signupCompanyEmail" placeholder="hr@company.com" required>
+                                            <label for="signupCompanyEmail" class="text-muted"><i class="bi bi-envelope me-2"></i>Corporate Email</label>
+                                        </div>
+                                        <div class="form-floating mb-4 position-relative">
+                                            <input type="password" class="form-control fw-medium" id="signupCompanyPassword" placeholder="Password" required minlength="6">
+                                            <label for="signupCompanyPassword" class="text-muted"><i class="bi bi-lock me-2"></i>Password</label>
+                                        </div>
+                                        <button type="submit" class="btn btn-success w-100 btn-lg rounded-pill shadow-sm fw-bold">Register Workspace</button>
+                                    </form>
+                                    <div class="text-center mt-3">
+                                        <a href="#" id="showCompanyLogin" class="text-decoration-none text-muted small fw-bold">Already partnered? <span class="text-primary">Log in</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guidelines Modal -->
+    <div class="modal fade" id="guidelinesModal" tabindex="-1" aria-labelledby="guidelinesModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-0 px-4 pt-4 rounded-top-4">
+                    <h5 class="modal-title fw-bold text-dark" id="guidelinesModalLabel"><i
+                            class="bi bi-journal-bookmark-fill text-primary me-2"></i> Placement Guidelines</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 bg-white">
+                    <!-- Unit 3: Vanilla AJAX will inject XML parsing results here -->
+                    <div id="guidelinesContent" class="text-center py-5 my-3">
+                        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                            <span class="visually-hidden">Loading secure XML data...</span>
+                        </div>
+                        <p class="text-muted fw-medium mt-3">Fetching latest policies securely...</p>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 px-4 pb-4 bg-light rounded-bottom-4 justify-content-center">
+                    <button type="button" class="btn btn-primary rounded-pill px-5 fw-bold" data-bs-dismiss="modal">I
+                        Have Read & Understood</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<placementGuidelines>
+    <rule>
+        <title>CGPA Eligibility Criteria</title>
+        <description>Students must maintain a minimum cumulative GPA of 7.0 throughout their academic tenure to participate in the upcoming campus placement drives. Backlogs must be cleared prior to the application deadline.</description>
+    </rule>
+    <rule>
+        <title>Pre-Placement Training Attendance</title>
+        <description>A minimum of 75% attendance in mandatory technical and soft-skills pre-placement training sessions is strictly enforced. Attendance is automatically tracked by the Nexus Portal.</description>
+    </rule>
+    <rule>
+        <title>One Student, One Job Policy</title>
+        <description>Upon officially accepting an offer from a tier-1 technology company, the candidate is automatically restricted by the system from applying to further roles to ensure equitable opportunity for all students.</description>
+    </rule>
+    <rule>
+        <title>Code of Academic Conduct</title>
+        <description>Any disciplinary record, academic malpractice, or unethical behavior during technical interviews will lead to immediate and permanent disqualification from the entire placement season.</description>
+    </rule>
+</placementGuidelines>
